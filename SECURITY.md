@@ -6,7 +6,7 @@ EcoLoop is a small research project maintained by one person, but security repor
 
 **Please do not open a public GitHub issue for security problems.**
 
-Use GitHub's private vulnerability reporting: open the repository's **Security** tab and choose **Report a vulnerability** (<https://github.com/aryamandalal/EcoLoopAI_Project/security/advisories/new>). That creates a private advisory that only the maintainer can see. If private reporting is unavailable to you, email the maintainer address shown on the GitHub profile of the repository owner instead. Include:
+Use GitHub's private vulnerability reporting: open the repository's **Security** tab and choose **Report a vulnerability** (<https://github.com/AryamanDalal/EcoLoopAI_Project/security/advisories/new>). That creates a private advisory that only the maintainer can see. If private reporting is unavailable to you, email the maintainer address shown on the GitHub profile of the repository owner instead. Include:
 
 - what the issue is and where it lives (backend, frontend, `replicate_model/`, or a dependency),
 - steps to reproduce or a proof of concept,

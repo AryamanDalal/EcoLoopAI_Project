@@ -1,6 +1,6 @@
 # EcoLoop
 
-[![CI](https://github.com/aryamandalal/EcoLoopAI_Project/actions/workflows/ci.yml/badge.svg)](https://github.com/aryamandalal/EcoLoopAI_Project/actions/workflows/ci.yml)
+[![CI](https://github.com/AryamanDalal/EcoLoopAI_Project/actions/workflows/ci.yml/badge.svg)](https://github.com/AryamanDalal/EcoLoopAI_Project/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 EcoLoop generates AI images of whales and turns user feedback on them into a growing, labeled dataset for training real whale-detection computer vision models. It started as a Duke University capstone project (CompSci 408, with the Duke MaRRS Lab) and is now maintained as an independent research tool.
