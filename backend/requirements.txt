@@ -9,15 +9,15 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 
 # web framework
-uvicorn==0.38.0
-fastapi==0.119.1
-pydantic==2.12.3
-pydantic-settings==2.11.0
-email-validator==2.2.0    # pydantic EmailStr
-python-multipart==0.0.12  # FastAPI UploadFile / form parsing
-requests==2.32.3
-python-dotenv==1.1.0
-pillow==11.1.0
+uvicorn==0.53.0
+fastapi==0.141.1
+pydantic==2.13.5
+pydantic-settings==2.15.0
+email-validator==2.3.0    # pydantic EmailStr
+python-multipart==0.0.32  # FastAPI UploadFile / form parsing
+requests==2.34.2
+python-dotenv==1.2.3
+pillow==12.3.0
 
 # auth (JWT + password hashing)
 python-jose[cryptography]==3.5.0
@@ -25,18 +25,18 @@ bcrypt==5.0.0
 
 # models / inference
 replicate==1.0.7
-huggingface_hub==0.36.2
-transformers==4.57.1
-torch==2.10.0
-numpy==2.3.5  # tensor <-> array conversion in torch/transformers
+huggingface_hub==1.31.0
+transformers==5.17.0
+torch==2.14.0+cpu
+numpy==2.4.6  # tensor <-> array conversion in torch/transformers
 
 # database / storage
-supabase==2.24.0
+supabase==2.31.0
 # The supabase sub-packages are pinned to match the supabase release above.
-supabase-auth==2.24.0
-supabase-functions==2.24.0
-storage3==2.24.0
-postgrest==2.24.0
-realtime==2.24.0
-psycopg[binary]==3.2.3
-sqlalchemy[asyncio]==2.0.41
+supabase-auth==2.31.0
+supabase-functions==2.31.0
+storage3==2.31.0
+postgrest==2.31.0
+realtime==2.31.0
+psycopg[binary]==3.3.5
+sqlalchemy[asyncio]==2.0.54
