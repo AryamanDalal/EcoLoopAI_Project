@@ -1,0 +1,38 @@
+{
+    "name": "ecoloop-frontend",
+    "version": "1.0.0",
+    "private": true,
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "typecheck": "tsc --noEmit",
+        "test:e2e": "playwright test"
+    },
+    "dependencies": {
+        "framer-motion": "^12.23.24",
+        "next": "15.5.25",
+        "react": "19.1.2",
+        "react-dom": "19.1.2"
+    },
+    "devDependencies": {
+        "@eslint/eslintrc": "^3",
+        "@playwright/test": "^1.55.0",
+        "@tailwindcss/postcss": "^4.1.14",
+        "@types/node": "^20",
+        "@types/react": "^19.1.2",
+        "@types/react-dom": "^19.1.2",
+        "eslint": "^9",
+        "eslint-config-next": "15.5.25",
+        "prettier": "^3.6.2",
+        "tailwindcss": "^4",
+        "typescript": "5.9.3"
+    }
+}

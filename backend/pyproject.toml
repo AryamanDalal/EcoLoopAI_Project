@@ -1,0 +1,30 @@
+# Tooling configuration for the EcoLoop backend.
+#
+# Runtime dependencies live in requirements.txt and dev tooling in
+# requirements-dev.txt (this project is deployed from a requirements file, not
+# built as a package), so this file only holds formatter/linter settings.
+
+[tool.black]
+line-length = 88
+# Matches .python-version, the Dockerfile base image and CI.
+target-version = ["py311"]
+extend-exclude = '''
+/(
+    \.venv
+)/
+'''
+
+[tool.pylint.main]
+# Keep pylint focused on real problems; black owns formatting.
+disable = [
+    "line-too-long",
+    "missing-module-docstring",
+    "missing-class-docstring",
+    "missing-function-docstring",
+    "too-few-public-methods",
+    "too-many-arguments",
+    "too-many-instance-attributes",
+    "too-many-locals",
+    "broad-exception-caught",
+    "logging-fstring-interpolation",
+]

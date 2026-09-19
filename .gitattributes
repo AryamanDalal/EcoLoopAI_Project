@@ -1,0 +1,20 @@
+# Normalize line endings so the repo is identical on macOS, Linux, and Windows.
+* text=auto eol=lf
+
+# Binary assets: never diff or normalize.
+*.png  binary
+*.jpg  binary
+*.JPG  binary
+*.jpeg binary
+*.JPEG binary
+*.webp binary
+*.svg  text
+*.woff2 binary
+*.mp4  binary
+*.webm binary
+*.pt   binary
+
+# Keep GitHub's language statistics and PR diffs focused on first-party code.
+frontend/package-lock.json                 linguist-generated=true
+training/train_dreambooth_lora_sdxl.py     linguist-vendored=true
+backend/supabase/migrations/*.sql          linguist-detectable=true

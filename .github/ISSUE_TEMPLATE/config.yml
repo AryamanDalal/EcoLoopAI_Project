@@ -1,0 +1,11 @@
+# Issue chooser configuration. Blank issues stay enabled so questions that fit
+# neither template still have somewhere to go; security reports are routed to
+# GitHub's private advisory form instead of a public issue (see SECURITY.md).
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/aryamandalal/EcoLoopAI_Project/security/advisories/new
+    about: Please do not open a public issue for security problems. This link creates a private advisory that only the maintainer can see.
+  - name: Setup and usage questions
+    url: https://github.com/aryamandalal/EcoLoopAI_Project/blob/main/README.md#quick-start
+    about: Check the Quick Start, doc/ and the per-package READMEs first; if the instructions are wrong, open a bug report.

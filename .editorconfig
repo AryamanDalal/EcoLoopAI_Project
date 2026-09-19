@@ -1,0 +1,19 @@
+# EditorConfig keeps indentation and line endings consistent across editors.
+# See https://editorconfig.org. Formatting beyond this is owned by black
+# (backend, see backend/pyproject.toml) and prettier/eslint (frontend).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.md]
+# Trailing double-spaces are meaningful line breaks in Markdown.
+trim_trailing_whitespace = false

@@ -1,0 +1,33 @@
+# Build-context excludes for the backend image (see Dockerfile).
+# whale_species_centroid.pt is intentionally NOT listed: ClipService loads it.
+
+# version control / editor / OS
+.git
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+
+# secrets and local config: env is supplied at runtime (docker-compose env_file)
+.env*
+
+# caches and virtualenvs
+**/__pycache__/
+**/*.py[co]
+.pytest_cache/
+.venv/
+venv/
+
+# not needed at runtime
+tests/
+scripts/
+supabase/
+run_tests.sh
+requirements-dev.txt
+pyproject.toml
+pytest.ini
+Procfile
+railway.toml
+Dockerfile
+.dockerignore
+*.md

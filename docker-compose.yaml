@@ -1,0 +1,55 @@
+# Local full-stack run: `docker compose up --build` from the repo root, then
+# open http://localhost:3000. Requires Docker Compose 2.24 or newer (the
+# frontend's optional `env_file` entry uses the long syntax added in 2.24).
+# Supabase is not part of this stack: run
+# `supabase start` on the host and point backend/.env at
+# http://host.docker.internal:54321 (SUPABASE_URL) and
+# host.docker.internal:54322 (DATABASE_URL) rather than 127.0.0.1, which inside
+# a container is the container itself. `extra_hosts` makes that name resolve on
+# Linux too (Docker Desktop provides it already).
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - ./backend/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      # Both values are fixed at `next build` time: NEXT_PUBLIC_* is inlined
+      # into the client bundle and API_PROXY_TARGET decides whether
+      # next.config.ts writes the /api/v1 -> backend rewrite into the routes
+      # manifest. Setting them as runtime `environment:` would have no effect,
+      # which is why they are build args. The browser talks to the frontend's
+      # own /api/v1, and the Next server forwards to the backend service.
+      args:
+        - NEXT_PUBLIC_API_URL=/api/v1
+        - API_PROXY_TARGET=http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    # Optional; the app currently reads no runtime env (every value it uses is
+    # fixed at build time, see above), kept for forks that add server-side
+    # settings.
+    env_file:
+      - path: ./frontend/.env.local
+        required: false
+    networks:
+      - app-network
+    depends_on:
+      - backend
+
+networks:
+  app-network:
+    driver: bridge
+    # Lets containers reach dual-stack hosts such as Supabase cloud. The backend
+    # image additionally prefers IPv4 via gai.conf (see backend/Dockerfile).
+    enable_ipv6: true

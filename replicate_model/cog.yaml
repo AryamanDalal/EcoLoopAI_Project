@@ -1,0 +1,23 @@
+build:
+  gpu: true
+  cuda: "12.1"
+  python_version: "3.11"
+  # Pinned to the exact set the published Replicate version was built with.
+  # Bumping any of these (especially torch/diffusers) changes LoRA loading
+  # behaviour and requires re-testing and pushing a new model version.
+  # numpy<2 is required by torch 2.1.
+  python_packages:
+    - "numpy<2"
+    - torch==2.1.0
+    - torchvision==0.16.0
+    - diffusers==0.25.0
+    - transformers==4.36.0
+    - accelerate==0.25.0
+    - safetensors==0.4.1
+    - huggingface_hub==0.19.4
+    - peft==0.7.1
+    - Pillow==10.1.0
+
+predict: "predict.py:Predictor"
+# Replace `aryamandalal` with your own Replicate username before `cog push`.
+image: "r8.im/aryamandalal/sdxl_base_for_adapters"

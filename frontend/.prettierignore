@@ -1,0 +1,15 @@
+# Build output and generated files
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Test artifacts
+playwright-report
+test-results
+
+# Managed by npm
+package-lock.json
+
+# Static assets (media, icons); nothing here is formatter-owned
+public

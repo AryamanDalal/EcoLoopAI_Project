@@ -1,0 +1,13 @@
+# Railway deployment config for the backend: Nixpacks build, uvicorn start.
+# Nixpacks reads .python-version for the interpreter. Procfile mirrors
+# startCommand for Heroku-style platforms that do not read this file.
+[build]
+builder = "nixpacks"
+buildCommand = "pip install -r requirements.txt"
+
+[deploy]
+startCommand = "sh -c 'uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}'"
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10
